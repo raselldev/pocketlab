@@ -136,4 +136,7 @@ xcodebuild build -project pocketlab.xcodeproj -scheme pocketlab -destination "$D
 xcodebuild test  -project pocketlab.xcodeproj -scheme pocketlab -destination "$DEST"
 ```
 
-WebAssembly support uses [wasm3](https://github.com/wasm3/wasm3), under the [MIT License](pocketlab/ThirdParty/wasm3/LICENSE-wasm3.txt).
+## License
+
+PocketLab is available under the [MIT License](LICENSE). It includes
+[wasm3](https://github.com/wasm3/wasm3), also under the [MIT License](pocketlab/ThirdParty/wasm3/LICENSE-wasm3.txt).
