@@ -1,0 +1,4 @@
+{
+  "static": "public",
+  "functions": { "runtime": "js", "entry": "api/index.js", "route": "/api" }
+}

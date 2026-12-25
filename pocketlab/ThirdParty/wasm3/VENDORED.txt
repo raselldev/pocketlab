@@ -1,0 +1,2 @@
+wasm3 28ecb9af6d2040e474a70f7cb7f43666740141fb — https://github.com/wasm3/wasm3 (MIT). Core sources only; m3_api_* host modules omitted (Pocket Server ships its own WASI layer).
+Local change: empty parameter lists `()` in declarations and definitions written as `(void)` to silence -Wstrict-prototypes.

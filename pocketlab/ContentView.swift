@@ -1,17 +1,25 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        TabView {
+            tab(DashboardView(), "Server", "server.rack")
+            tab(ProjectsView(), "Projects", "shippingbox")
+            tab(LogsView(), "Logs", "list.bullet.rectangle")
+            tab(SettingsView(), "Settings", "gearshape")
+        }
+        .tint(Theme.ok)
+    }
+
+    private func tab(_ view: some View, _ title: String, _ symbol: String) -> some View {
+        view
+            .toolbarBackground(Theme.surface, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .tabItem { Label(title, systemImage: symbol) }
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+        .environmentObject(AppState())
 }

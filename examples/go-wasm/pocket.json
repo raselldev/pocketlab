@@ -1,0 +1,1 @@
+{ "name": "go-api", "build": "GOOS=wasip1 GOARCH=wasm go build -o dist/main.wasm . && cp manifest.json dist/", "output": "dist" }

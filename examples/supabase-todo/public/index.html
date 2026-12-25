@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Todos on an iPhone</title>
+  <style>body{font-family:-apple-system,system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem}</style>
+</head>
+<body>
+  <h1>Todos</h1>
+  <form id="f"><input id="t" placeholder="New todo" required> <button>Add</button></form>
+  <ul id="list"></ul>
+  <script>
+    // Relative URLs keep working whether the site is opened as todo.lan or /todo/.
+    const api = new URL("api/todos", location.href);
+    async function load() {
+      const todos = await (await fetch(api)).json();
+      document.getElementById("list").innerHTML = Array.isArray(todos)
+        ? todos.map((t) => `<li>${t.title.replace(/</g, "&lt;")}</li>`).join("")
+        : `<li>${JSON.stringify(todos)}</li>`;
+    }
+    document.getElementById("f").onsubmit = async (e) => {
+      e.preventDefault();
+      await fetch(api, { method: "POST", body: JSON.stringify({ title: document.getElementById("t").value }) });
+      document.getElementById("t").value = "";
+      load();
+    };
+    load();
+  </script>
+</body>
+</html>

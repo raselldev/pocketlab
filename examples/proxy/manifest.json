@@ -1,0 +1,4 @@
+{
+  "proxy": { "upstream": "http://192.168.1.10:3000", "preserveHost": false, "timeout": 30 },
+  "domains": ["grafana.lan"]
+}

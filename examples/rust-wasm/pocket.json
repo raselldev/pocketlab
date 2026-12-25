@@ -1,0 +1,5 @@
+{
+  "name": "rust-api",
+  "build": "cargo build --release --target wasm32-wasip1 && mkdir -p dist && cp target/wasm32-wasip1/release/pocket-rust-example.wasm dist/main.wasm && cp manifest.json dist/",
+  "output": "dist"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "pocket-relay",
+  "version": "0.1.0",
+  "description": "Public relay for Pocket Server: forwards HTTP requests to an iPhone over an outbound WebSocket",
+  "type": "module",
+  "main": "relay.mjs",
+  "scripts": { "start": "node relay.mjs", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "ws": "^8.18.0" }
+}
